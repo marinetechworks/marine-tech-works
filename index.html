@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071522">
+  <meta name="description" content="Marine Tech Works - Servicios marinos, mantenimiento y piezas náuticas en Puerto Rico y el Caribe.">
+  <title>Marine Tech Works</title>
+  <style>
+    :root {
+      --navy: #071522;
+      --blue: #123b56;
+      --lime: #b8e52b;
+      --white: #ffffff;
+      --muted: #aab8c4;
+      --panel: #102638;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--navy);
+      color: var(--white);
+    }
+    header {
+      padding: 18px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #294254;
+      position: sticky;
+      top: 0;
+      background: var(--navy);
+      z-index: 5;
+    }
+    .brand { font-size: 20px; font-weight: 800; }
+    .brand span { color: var(--lime); }
+    nav { display: flex; gap: 12px; flex-wrap: wrap; }
+    button, .button {
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 17px;
+      cursor: pointer;
+      font-weight: bold;
+      background: var(--lime);
+      color: var(--navy);
+    }
+    button.secondary {
+      background: transparent;
+      color: white;
+      border: 1px solid #557083;
+    }
+    main { max-width: 1100px; margin: auto; padding: 28px 18px; }
+    .hero {
+      padding: 65px 25px;
+      border-radius: 18px;
+      background: linear-gradient(120deg, #123b56, #071522);
+      border: 1px solid #31536a;
+    }
+    .hero h1 { font-size: clamp(34px, 6vw, 58px); margin: 0 0 15px; }
+    .hero h1 span { color: var(--lime); }
+    .hero p { color: #d4e0e8; line-height: 1.7; max-width: 650px; }
+    section { margin-top: 42px; }
+    h2 { color: var(--lime); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      padding: 22px;
+      background: var(--panel);
+      border: 1px solid #29485c;
+      border-radius: 13px;
+    }
+    .card p { color: var(--muted); line-height: 1.5; }
+    input, textarea, select {
+      width: 100%;
+      padding: 13px;
+      margin: 7px 0 14px;
+      border: 1px solid #496276;
+      border-radius: 8px;
+      background: #071522;
+      color: white;
+      font: inherit;
+    }
+    label { display: block; color: #dce6ec; }
+    .form { max-width: 600px; }
+    .status { color: var(--lime); min-height: 24px; }
+    footer {
+      padding: 30px 18px;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid #294254;
+      margin-top: 50px;
+    }
+    .hidden { display: none; }
+    @media(max-width: 600px) {
+      header { align-items: flex-start; gap: 12px; flex-direction: column; }
+      nav { gap: 8px; }
+      nav button { padding: 9px 11px; }
+      .hero { padding: 42px 20px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">MARINE <span>TECH</span> WORKS</div>
+  <nav>
+    <button class="secondary" onclick="showSection('home')">Inicio</button>
+    <button class="secondary" onclick="showSection('services')">Servicios</button>
+    <button class="secondary" onclick="showSection('quote')">Cotización</button>
+    <button class="secondary" onclick="showSection('account')">Mi cuenta</button>
+  </nav>
+</header>
+
+<main>
+  <section id="home">
+    <div class="hero">
+      <p>MARINE SERVICES · PUERTO RICO & THE CARIBBEAN</p>
+      <h1>Tu embarcación,<br><span>en buenas manos.</span></h1>
+      <p>Servicios marinos, mantenimiento, reparaciones y piezas náuticas. Una plataforma para conectar con Marine Tech Works.</p>
+      <button onclick="showSection('quote')">Solicitar cotización</button>
+      <button class="secondary" onclick="showSection('services')">Ver servicios</button>
+    </div>
+    <section>
+      <h2>Marine Tech Works</h2>
+      <div class="grid">
+        <div class="card"><h3>Servicios marinos</h3><p>Conoce nuestros servicios y solicita asistencia para tu embarcación.</p></div>
+        <div class="card"><h3>Piezas náuticas</h3><p>Catálogo de productos y piezas marinas.</p></div>
+        <div class="card"><h3>Venta de embarcaciones</h3><p>Espacio para anuncios de embarcaciones.</p></div>
+      </div>
+    </section>
+  </section>
+
+  <section id="services" class="hidden">
+    <h2>Nuestros servicios</h2>
+    <p>Consulta nuestros servicios marinos y solicita una cotización.</p>
+    <div id="service-list" class="grid">
+      <div class="card"><h3>Servicios náuticos</h3><p>Solicita información sobre mantenimiento y reparaciones.</p></div>
+    </div>
+  </section>
+
+  <section id="quote" class="hidden">
+    <h2>Solicitar cotización</h2>
+    <form id="quote-form" class="form">
+      <label>Nombre<input name="full_name" required></label>
+      <label>Correo electrónico<input name="email" type="email" required></label>
+      <label>Teléfono<input name="phone" required></label>
+      <label>Servicio solicitado<input name="service_requested" required></label>
+      <label>Ubicación de la embarcación<input name="vessel_location" required></label>
+      <label>Descripción del trabajo<textarea name="description" rows="4" required></textarea></label>
+      <button type="submit">Enviar solicitud</button>
+      <p id="quote-status" class="status"></p>
+    </form>
+  </section>
+
+  <section id="account" class="hidden">
+    <h2>Mi cuenta</h2>
+    <form id="auth-form" class="form">
+      <label>Correo electrónico<input name="email" type="email" required></label>
+      <label>Contraseña<input name="password" type="password" required minlength="6"></label>
+      <button type="submit">Iniciar sesión</button>
+      <button type="button" class="secondary" id="signup">Crear cuenta</button>
+      <button type="button" class="secondary" id="logout">Cerrar sesión</button>
+      <p id="auth-status" class="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <strong>MARINE TECH WORKS</strong>
+  <p>Servicios marinos en Puerto Rico y el Caribe.</p>
+  <p>© 2026 Marine Tech Works</p>
+</footer>
+
+<script type="module">
+  import { createClient } from
+    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+  const SUPABASE_URL = 'https://unsexkrrbqtvmgrkttle.supabase.co';
+  const SUPABASE_KEY = 'PEGA_AQUI_TU_PUBLISHABLE_KEY';
+
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  window.showSection = function(id) {
+    document.querySelectorAll('main > section').forEach(section => {
+      section.classList.add('hidden');
+    });
+    document.getElementById(id).classList.remove('hidden');
+    window.scrollTo(0, 0);
+  };
+
+  const authForm = document.getElementById('auth-form');
+  const authStatus = document.getElementById('auth-status');
+
+  authForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const data = new FormData(authForm);
+    const { error } = await supabase.auth.signInWithPassword({
+      email: data.get('email'),
+      password: data.get('password')
+    });
+    authStatus.textContent = error ? error.message : 'Sesión iniciada.';
+  });
+
+  document.getElementById('signup').addEventListener('click', async () => {
+    const data = new FormData(authForm);
+    const { error } = await supabase.auth.signUp({
+      email: data.get('email'),
+      password: data.get('password')
+    });
+    authStatus.textContent = error ? error.message :
+      'Cuenta creada. Revisa tu correo para confirmar.';
+  });
+
+  document.getElementById('logout').addEventListener('click', async () => {
+    const { error } = await supabase.auth.signOut();
+    authStatus.textContent = error ? error.message : 'Sesión cerrada.';
+  });
+
+  document.getElementById('quote-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    const status = document.getElementById('quote-status');
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (!user) {
+      status.textContent = 'Inicia sesión antes de enviar tu solicitud.';
+      return;
+    }
+
+    const form = new FormData(event.target);
+    const request = Object.fromEntries(form.entries());
+    request.customer_id = user.id;
+
+    const { error } = await supabase.from('quote_requests').insert(request);
+    status.textContent = error
+      ? 'No se pudo enviar: ' + error.message
+      : '¡Solicitud enviada correctamente!';
+    if (!error) event.target.reset();
+  });
+</script>
+</body>
+</html>
